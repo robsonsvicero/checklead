@@ -9,6 +9,7 @@ import { SetupPage } from './pages/SetupPage.js';
 import { LoginPage } from './pages/LoginPage.js';
 import { RadarPage } from './pages/RadarPage.js';
 import { LeadsPage } from './pages/LeadsPage.js';
+import { FunilPage } from './pages/FunilPage.js';
 import { LeadDetalhesPage } from './pages/LeadDetalhesPage.js';
 import { PerdasPage } from './pages/PerdasPage.js';
 import { ConfigPage } from './pages/ConfigPage.js';
@@ -52,12 +53,13 @@ const ProtectedLayout: React.FC = () => {
   }
 
   return (
-    <>
+    <div className="app-layout">
       <Header totalAlertas={totalAlertas} />
-      <main style={{ minHeight: 'calc(100vh - 140px)' }}>
+      <main className="app-main">
         <Routes>
           <Route path="/" element={<RadarPage onAtualizarAlertasTotal={setTotalAlertas} />} />
           <Route path="/leads" element={<LeadsPage />} />
+          <Route path="/funil" element={<FunilPage />} />
           <Route path="/leads/:id" element={<LeadDetalhesPage />} />
           <Route path="/perdas" element={<PerdasPage />} />
           <Route path="/configuracoes" element={<ConfigPage />} />
@@ -65,7 +67,7 @@ const ProtectedLayout: React.FC = () => {
         </Routes>
       </main>
       <BottomNav totalAlertas={totalAlertas} />
-    </>
+    </div>
   );
 };
 

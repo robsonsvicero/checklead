@@ -33,6 +33,11 @@ export const BottomNav: React.FC<BottomNavProps> = ({ totalAlertas = 0 }) => {
         <span>Leads</span>
       </NavLink>
 
+      <NavLink to="/funil" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4h18M6 8h12M9 12h6m-4 4h2m-5 4h8" /></svg>
+        <span>Funil</span>
+      </NavLink>
+
       <NavLink to="/perdas" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
         <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
