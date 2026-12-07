@@ -267,6 +267,8 @@ export const ModalEditarLead: React.FC<ModalEditarLeadProps> = ({
               onChange={e => setStatus(e.target.value as LeadStatus)}
             >
               <option value="novo">Novo</option>
+              <option value="abordado">Abordado</option>
+              <option value="respondeu">Respondeu</option>
               <option value="orcamento_enviado">Orçamento Enviado</option>
               <option value="standby">Standby (Em espera)</option>
               <option value="fechado">Fechado (Ganho)</option>

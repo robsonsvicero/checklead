@@ -1,4 +1,4 @@
-export type LeadStatus = 'novo' | 'orcamento_enviado' | 'fechado' | 'perdido' | 'standby';
+export type LeadStatus = 'novo' | 'abordado' | 'respondeu' | 'orcamento_enviado' | 'fechado' | 'perdido' | 'standby';
 
 export type LeadOrigem = 'Instagram' | 'indicação' | 'site' | 'scraper' | 'outro';
 
@@ -87,7 +87,7 @@ export interface MetricasRadar {
   total_fechados: number;
   total_perdidos: number;
   tempo_medio_orcamento_horas: number | null;
-  valor_em_aberto: number; // centavos (status novo ou orcamento_enviado)
+  valor_em_aberto: number; // centavos (leads em etapas abertas)
   valor_perdido_mes: number; // centavos perdidos no mês atual
 }
 

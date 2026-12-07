@@ -186,6 +186,8 @@ export const LeadsPage: React.FC = () => {
             >
               <option value="todos">Todos os status</option>
               <option value="novo">Novos</option>
+              <option value="abordado">Abordados</option>
+              <option value="respondeu">Respondeu</option>
               <option value="orcamento_enviado">Orçamentos</option>
               <option value="standby">Standby</option>
               <option value="fechado">Fechados</option>

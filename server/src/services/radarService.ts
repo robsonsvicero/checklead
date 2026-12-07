@@ -171,7 +171,7 @@ export function calcularMetricas(leads: Lead[], agora: Date = new Date()): Metri
       if (dataPerda.getFullYear() === anoAtual && dataPerda.getMonth() === mesAtual) {
         valorPerdidoMes += lead.valor_estimado;
       }
-    } else if (lead.status === 'novo' || lead.status === 'orcamento_enviado' || lead.status === 'standby') {
+    } else if (lead.status === 'novo' || lead.status === 'abordado' || lead.status === 'respondeu' || lead.status === 'orcamento_enviado' || lead.status === 'standby') {
       valorEmAberto += lead.valor_estimado;
     }
 

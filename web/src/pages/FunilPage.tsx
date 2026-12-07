@@ -7,6 +7,8 @@ import { LoadingState, ErrorState } from '../components/FeedbackStates.js';
 
 const etapas: { status: LeadStatus; titulo: string; detalhe: string; cor: string }[] = [
   { status: 'novo', titulo: 'Novos', detalhe: 'Primeiro contato', cor: 'blue' },
+  { status: 'abordado', titulo: 'Abordados', detalhe: 'Contato realizado', cor: 'cyan' },
+  { status: 'respondeu', titulo: 'Respondeu', detalhe: 'Em conversa', cor: 'teal' },
   { status: 'orcamento_enviado', titulo: 'Orçamento enviado', detalhe: 'Aguardando retorno', cor: 'purple' },
   { status: 'fechado', titulo: 'Fechados', detalhe: 'Oportunidades ganhas', cor: 'green' },
   { status: 'standby', titulo: 'Standby', detalhe: 'Em pausa', cor: 'amber' },
@@ -62,9 +64,9 @@ export const FunilPage: React.FC = () => {
   };
 
   const valorAberto = useMemo(() => leads
-    .filter(lead => lead.status === 'novo' || lead.status === 'orcamento_enviado' || lead.status === 'standby')
+    .filter(lead => lead.status === 'novo' || lead.status === 'abordado' || lead.status === 'respondeu' || lead.status === 'orcamento_enviado' || lead.status === 'standby')
     .reduce((total, lead) => total + (lead.valor_estimado || 0), 0), [leads]);
-  const totalEmAndamento = leads.filter(lead => ['novo', 'orcamento_enviado', 'standby'].includes(lead.status)).length;
+  const totalEmAndamento = leads.filter(lead => ['novo', 'abordado', 'respondeu', 'orcamento_enviado', 'standby'].includes(lead.status)).length;
 
   return <section className="funnel-page">
     <header className="funnel-heading">

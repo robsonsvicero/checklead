@@ -2,6 +2,8 @@ import type { LeadStatus } from '@radar/shared';
 
 const rotulosStatus: Record<LeadStatus, string> = {
   novo: 'Novo',
+  abordado: 'Abordado',
+  respondeu: 'Respondeu',
   orcamento_enviado: 'Orçado',
   fechado: 'Fechado',
   perdido: 'Perdido',
