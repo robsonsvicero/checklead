@@ -135,6 +135,10 @@ export const LeadsPage: React.FC = () => {
     }
   };
 
+  // Leads perdidos têm seus próprios lugares (coluna "Perdidos" do Funil
+  // e página Perdas) e não aparecem nesta tela.
+  const leadsVisiveis = leads.filter(lead => lead.status !== 'perdido');
+
   return (
     <div className="container leads-page">
       <div className="leads-page-heading">
@@ -143,7 +147,7 @@ export const LeadsPage: React.FC = () => {
             Todos os Leads
           </h2>
           <p className="leads-page-count">
-            {leads.length} {leads.length === 1 ? 'oportunidade encontrada' : 'oportunidades encontradas'}
+            {leadsVisiveis.length} {leadsVisiveis.length === 1 ? 'oportunidade encontrada' : 'oportunidades encontradas'}
           </p>
         </div>
 
@@ -191,7 +195,6 @@ export const LeadsPage: React.FC = () => {
               <option value="orcamento_enviado">Orçamentos</option>
               <option value="standby">Standby</option>
               <option value="fechado">Fechados</option>
-              <option value="perdido">Perdidos</option>
             </select>
           </div>
 
@@ -239,7 +242,7 @@ export const LeadsPage: React.FC = () => {
 
       {erro && <ErrorState mensagem={erro} onTentarNovamente={carregarLeads} />}
 
-      {!carregando && !erro && leads.length === 0 && (
+      {!carregando && !erro && leadsVisiveis.length === 0 && (
         <EmptyState
           titulo="Nenhum lead encontrado"
           mensagem="Tente alterar os filtros de busca ou cadastre uma nova oportunidade."
@@ -251,9 +254,9 @@ export const LeadsPage: React.FC = () => {
         />
       )}
 
-      {!carregando && !erro && leads.length > 0 && (
+      {!carregando && !erro && leadsVisiveis.length > 0 && (
         <div>
-          {leads.map(lead => (
+          {leadsVisiveis.map(lead => (
             <CardLead
               key={lead.id}
               lead={lead}
