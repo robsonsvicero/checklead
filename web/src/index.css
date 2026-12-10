@@ -1547,6 +1547,7 @@ input[type="file"] {
   border-radius: var(--radius-lg);
   font-size: 13.5px;
   color: var(--text-primary);
+  white-space: pre-line;
 }
 
 [data-theme="light"] .timeline-texto {
